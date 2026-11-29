@@ -1,0 +1,9 @@
+# Code owners are requested for review automatically when a PR touches their files.
+# Order matters: the last matching pattern wins.
+
+# Default: the whole data engineering team
+*                   @ecdp-platform/data-engineers
+
+# Infrastructure and CI/CD: lead must review
+/infra/             @asifmahaldar56
+/.github/           @asifmahaldar56
