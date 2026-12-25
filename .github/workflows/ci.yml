@@ -41,25 +41,29 @@ jobs:
   terraform:
     name: Terraform checks
     runs-on: ubuntu-latest
-    # Skipped (shown as successful) until the first Terraform file exists in infra/.
-    if: ${{ hashFiles('infra/**/*.tf') != '' }}
+    # The checks below are skipped until the first Terraform file exists in infra/.
+    # The condition is on each step because hashFiles() is not available at job level.
     steps:
       - name: Check out the code
         uses: actions/checkout@v4
 
       - name: Set up Terraform
+        if: ${{ hashFiles('infra/**/*.tf') != '' }}
         uses: hashicorp/setup-terraform@v3
 
       - name: Check formatting
+        if: ${{ hashFiles('infra/**/*.tf') != '' }}
         run: terraform fmt -check -recursive infra
 
       - name: Validate configuration
+        if: ${{ hashFiles('infra/**/*.tf') != '' }}
         working-directory: infra
         run: |
           terraform init -backend=false
           terraform validate
 
       - name: Security scan with Checkov
+        if: ${{ hashFiles('infra/**/*.tf') != '' }}
         uses: bridgecrewio/checkov-action@v12
         with:
           directory: infra
